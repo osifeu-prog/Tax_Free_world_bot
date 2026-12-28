@@ -7,3 +7,4 @@ asyncpg
 python-dotenv
 xai-sdk>=0.1.0
 aiosqlite
+aiosqlite
