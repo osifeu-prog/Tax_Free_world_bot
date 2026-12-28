@@ -20,3 +20,10 @@ def test_clean():
     assert clean_ai_text("/ai@Tax_Free_world_bot מה זה TON") == "מה זה TON"
     assert clean_ai_text("שאל: איך חוסכים?") == "איך חוסכים?"
     assert clean_ai_text("שאל") == ""
+
+def test_format_ai_response():
+    from bot.text_format import format_ai_response as f
+    assert f("**שלום** עולם") == "<b>שלום</b> עולם"
+    assert f("מחיר < 5 וגם > 3") == "מחיר &lt; 5 וגם &gt; 3"
+    assert f("## כותרת\nטקסט") == "כותרת\nטקסט"
+    assert f("<b>כבר HTML</b>") == "<b>כבר HTML</b>"
