@@ -1,11 +1,11 @@
-﻿from aiogram import Router
-from aiogram.types import Message
+from aiogram import Router
 from aiogram.filters import Command
+from aiogram.types import Message
+
+from bot.routers.clicker import leaderboard_text
 
 router = Router()
 
-@router.message(Command('top'))
+@router.message(Command("top"))
 async def cmd_top(message: Message):
-    await message.reply(f"✅ /{r} - הפקודה זמינה (בשלב בנייה)")
-    
-print(f"✅ Minimal router created: top")
+    await message.reply(await leaderboard_text())

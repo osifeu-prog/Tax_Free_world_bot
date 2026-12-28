@@ -27,3 +27,10 @@ def test_format_ai_response():
     assert f("מחיר < 5 וגם > 3") == "מחיר &lt; 5 וגם &gt; 3"
     assert f("## כותרת\nטקסט") == "כותרת\nטקסט"
     assert f("<b>כבר HTML</b>") == "<b>כבר HTML</b>"
+
+def test_format_energy():
+    from bot.energy import format_energy
+    assert format_energy(0) == "0.0 ג׳אול"
+    assert "ג׳אול" in format_energy(100)
+    assert "וואט" in format_energy(100_000)
+    assert "קוט" in format_energy(10_000_000)
