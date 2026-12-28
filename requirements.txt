@@ -1,4 +1,4 @@
-﻿aiogram==3.13.0
+aiogram==3.13.0
 google-generativeai
 lingua-language-detector
 pydantic-settings
@@ -6,5 +6,4 @@ sqlalchemy[asyncio]
 asyncpg
 python-dotenv
 xai-sdk>=0.1.0
-aiosqlite
 aiosqlite
