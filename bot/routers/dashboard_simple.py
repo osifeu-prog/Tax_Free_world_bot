@@ -1,6 +1,8 @@
-﻿from aiogram import Router, F
+from aiogram import Router, F
 from aiogram.filters import Command
 from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton, InlineKeyboardMarkup, InlineKeyboardButton
+
+from bot.ai_guide import AI_GUIDE
 
 router = Router()
 
@@ -61,7 +63,7 @@ async def go_academy(callback):
 
 @router.callback_query(F.data == "cmd_useless")
 async def go_useless(callback):
-    await callback.message.answer("/useless")
+    await callback.message.answer(AI_GUIDE)
     await callback.answer()
 
 # ---- Community / Rewards / Profile / Settings ----

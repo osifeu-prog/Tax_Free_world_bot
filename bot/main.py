@@ -40,7 +40,7 @@ async def main():
     dp.message(lambda m: is_ai_trigger(m.text, m.chat.type))(ai_handler)
 
     # Routers מרכזיים
-    routers = ['start', 'help', 'profile', 'menu', 'language', 'top', 'whyus', 'pension', 'academy', 'donate', 'setwallet']
+    routers = ['start', 'help', 'profile', 'menu', 'language', 'top', 'whyus', 'pension', 'academy', 'donate', 'setwallet', 'welcome_onboarding', 'useless', 'dashboard_simple']
     loaded = 0
     for r in routers:
         try:

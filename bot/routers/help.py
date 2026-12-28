@@ -42,5 +42,6 @@ def _guide_keyboard():
 
 @router.message(Command("ai_guide"))
 @router.message(F.text == "🤖 AI")
+@router.message(F.text == "🤖 יוסלס AI")
 async def cmd_ai_guide(msg: Message):
     await msg.answer(AI_GUIDE, parse_mode="HTML", reply_markup=_guide_keyboard())
