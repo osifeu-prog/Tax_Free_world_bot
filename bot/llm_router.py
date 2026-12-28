@@ -1,4 +1,4 @@
-﻿import os
+import os
 from typing import Dict, Optional
 from aiogram.types import Message
 import google.generativeai as genai
@@ -16,8 +16,8 @@ class LLMRouter:
         - השתמש בשפה של המשתמש (עברית בעיקר)
         - קשר תשובות לחזון: חיסכון → פנסיה → חופש כלכלי → ישראל חזקה'''
 
-    async def get_response(self, message: Message, user_data: Optional[Dict] = None) -> str:
-        text = message.text.strip()
+    async def get_response(self, message: Message, user_data: Optional[Dict] = None, question: str = None) -> str:
+        text = (question if question is not None else message.text).strip()
         if not text:
             return "שאל אותי משהו על חיסכון, פנסיה, TON או כלכלה!"
 

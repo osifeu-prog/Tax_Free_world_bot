@@ -1,4 +1,4 @@
-﻿import asyncio
+import asyncio
 import logging
 import os
 
@@ -9,6 +9,8 @@ from aiogram.types import Message
 
 from bot.middlewares.language_middleware import LanguageMiddleware
 from bot.llm_router import LLMRouter
+from bot.ai_trigger import is_ai_trigger, clean_ai_text
+from bot.ai_guide import AI_GUIDE
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 if not BOT_TOKEN:
@@ -20,7 +22,11 @@ logger = logging.getLogger(__name__)
 llm = LLMRouter()
 
 async def ai_handler(message: Message):
-    response = await llm.get_response(message)
+    question = clean_ai_text(message.text or "")
+    if not question:
+        await message.reply(AI_GUIDE)
+        return
+    response = await llm.get_response(message, question=question)
     await message.reply(response)
 
 async def main():
@@ -31,9 +37,7 @@ async def main():
     dp.callback_query.middleware(LanguageMiddleware())
 
     # AI Handler
-    dp.message(lambda m: m.text and (
-        m.text.startswith(('/ai', 'יוסלס', 'שאל')) or len(m.text.strip()) > 10
-    ))(ai_handler)
+    dp.message(lambda m: is_ai_trigger(m.text, m.chat.type))(ai_handler)
 
     # Routers מרכזיים
     routers = ['start', 'help', 'profile', 'menu', 'language', 'top', 'whyus', 'pension', 'academy', 'donate', 'setwallet']

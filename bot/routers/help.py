@@ -1,6 +1,7 @@
-﻿from aiogram import Router, F
+from aiogram import Router, F
 from aiogram.filters import Command
-from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton
+from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton, InlineKeyboardMarkup, InlineKeyboardButton
+from bot.ai_guide import AI_GUIDE
 
 router = Router()
 
@@ -24,7 +25,22 @@ async def cmd_help(msg: Message):
         "/top  טבלת מובילים\n\n"
         "<b>אחר:</b>\n"
         "/donate  תרומה לפרויקט\n"
+        "/ai_guide  איך מדברים עם ה־AI (פרטי וקבוצה)\n"
         "/useless  AI יוסלס\n"
         "/app  Mini App"
     )
     await msg.answer(help_text, parse_mode="HTML")
+
+
+def _guide_keyboard():
+    return InlineKeyboardMarkup(inline_keyboard=[[
+        InlineKeyboardButton(
+            text="💬 לדבר עם ה־AI בפרטי",
+            url="https://t.me/Tax_Free_world_bot?start=ai",
+        )
+    ]])
+
+@router.message(Command("ai_guide"))
+@router.message(F.text == "🤖 AI")
+async def cmd_ai_guide(msg: Message):
+    await msg.answer(AI_GUIDE, parse_mode="HTML", reply_markup=_guide_keyboard())
